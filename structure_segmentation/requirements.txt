@@ -1,0 +1,11 @@
+matplotlib
+medpy
+monai
+nibabel
+numpy
+pandas
+pytorch-ignite
+scikit-learn
+scipy
+tensorboard
+torch>=2.0
