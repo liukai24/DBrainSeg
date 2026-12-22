@@ -8,7 +8,9 @@ Run `python -m pip install -r requirements.txt` from this directory. To generate
 
 ## Inputs
 
-Inference requires a directory of cropped 53-channel NIfTI feature images (`.nii.gz`) for a single structure and a directory containing that structure's model checkpoints. Place the nine fold checkpoints in subdirectories `0` through `8`, each containing a `.pt` file. The source archive contains code only. Supply the trained checkpoints separately.
+Inference requires a directory of cropped 53-channel NIfTI feature images (`.nii.gz`) for a single structure and a directory containing that structure's model checkpoints.
+
+Download the [pretrained models for all 23 brain structures](https://pan.quark.cn/s/34bb5c166fff?pwd=5WPj) from Quark Cloud Drive. The access code is `5WPj`. For each structure, organize its nine fold checkpoints in subdirectories `0` through `8`, each containing a `.pt` file. Pass that structure's checkpoint directory to `--models`.
 
 To generate the feature crops, prepare aligned `synth_regrid.nii.gz`, `dt.nii.gz` (or `dt.nii`), `wm.nii.gz`, `gm.nii.gz`, and `csf.nii.gz` in the subject directory. The feature channels are concatenated in tensor, white matter, gray matter, and CSF order. The original acquisition-specific diffusion preprocessing functions are in `preprocess.py`.
 

@@ -62,3 +62,17 @@ python analyze_age_volume.py --input volumes.csv --output results/age_volume.csv
 ```
 
 The output contains one row per region with the sample size, intercept, slope in mm³ per year, 95% confidence interval for the slope, R², and an unadjusted p-value. The model uses age as its sole predictor.
+
+## Test–retest analysis
+
+Both scripts report Dice, HD95 (mm), and percent volume difference (PVD) for the same 10 thalamic subregions. Provide a CSV with one row per subject and columns `subject`, `test`, and `retest`. Paths may be absolute or relative to the CSV directory.
+
+```bash
+python cross_retest.py --input cross_pairs.csv --output results/cross_retest.csv
+python freesurfer_retest.py --input freesurfer_pairs.csv --output results/freesurfer_retest.csv
+```
+
+- For `cross_retest.py`, point to the DBrainSeg outputs with labels 0–10.
+- For `freesurfer_retest.py`, point to the FreeSurfer thalamic nuclei outputs, such as `ThalamicNuclei.v13.T1.FSvoxelSpace.mgz`. The script maps the original nucleus labels to the corresponding 10 regions.
+
+Use an optional `reference` column to set the comparison grid. The default is the retest image grid. Register the two sessions to the same anatomical space before running the scripts. Label images are resampled to the comparison grid with nearest-neighbor interpolation as needed. HD95 uses the reference grid's voxel spacing. Metrics are blank if both masks are empty. HD95 is also blank if only one mask is empty.
